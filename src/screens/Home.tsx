@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Difficulty } from '../types'
 import { TIER_ORDER, TIERS, tierVariant } from '../lib/game'
+import { isDemo } from '../lib/demo'
 import { buildPath } from '../lib/path'
 import { homeVoice } from '../lib/voice'
 import { usePlayer } from '../state/playerStore'
@@ -61,6 +62,8 @@ export function Home() {
   const [debugOpen, setDebugOpen] = useState(false)
   const tapTimes = useRef<number[]>([])
   function handleStreakTap() {
+    // The debug menu can send a real push, so it stays closed in the demo.
+    if (isDemo) return
     const now = Date.now()
     tapTimes.current = tapTimes.current.filter((t) => now - t < 1500)
     tapTimes.current.push(now)
