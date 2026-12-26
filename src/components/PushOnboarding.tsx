@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { isDemo } from '../lib/demo'
 import { checkPushStatus, subscribeToPush } from '../lib/push'
 import { Mascot } from './Mascot'
 import './PushOnboarding.css'
@@ -18,7 +19,7 @@ export function PushOnboarding() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (localStorage.getItem(SEEN_KEY)) return
+    if (isDemo || localStorage.getItem(SEEN_KEY)) return
     checkPushStatus().then((status) => {
       // Only worth asking if there's something to ask for and no answer
       // already exists — unsupported/denied/already-on all skip straight

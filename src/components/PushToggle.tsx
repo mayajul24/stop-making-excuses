@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { isDemo } from '../lib/demo'
 import {
   checkPushStatus,
   subscribeToPush,
@@ -9,7 +10,9 @@ import './PushToggle.css'
 
 const COPY: Record<PushStatus, string> = {
   unsupported: "This browser can't do push notifications.",
-  unconfigured: 'Push isn’t wired up yet.',
+  unconfigured: isDemo
+    ? 'Notifications are off in this demo.'
+    : 'Push isn’t wired up yet.',
   denied: 'You blocked notifications — turn them on in your browser settings.',
   off: 'Notifications are off.',
   on: 'Notifications are on. Consider yourself warned.',
