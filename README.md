@@ -1,47 +1,69 @@
 # Stop Making Excuses
 
-אפליקציית עידוד שבועית לדייטים. משימה אחת בשבוע, ארבע רמות קושי, רצף, XP, ומסלול
-בסגנון דואולינגו. נבנתה למשתמשת אחת ("היא") ולמאמנת אחת ("מאיה").
+A playful, Duolingo-inspired web app that turns dating into small daily challenges.
 
-כרגע זה **פרוטוטייפ frontend עם נתוני mock** — אין עדיין backend, התחברות, או
-התראות. כל הנתונים מגיעים מקובץ אחד, `src/data/mock.ts`.
+**[Try it live](https://stop-making-excuses.vercel.app)**
 
-## הרצה מקומית
+## Why I built it
+
+I built this app for a friend, to help them step out of their comfort zone and start dating. It gives them one small, doable push a day, with plenty of humor.
+
+Duolingo was the inspiration: if streaks, XP and a slightly pushy mascot can get people to practice a language every day, maybe they can get someone to send the first message. I borrowed its bright, game-like style so that opening the app feels fun rather than stressful.
+
+## How it works
+
+Every day brings a new challenge. The app always suggests the easiest level first, and going harder is up to the player.
+
+| Level | Example challenge | XP |
+|---|---|---|
+| 🌱 Easy | Open the app | 5 |
+| 😬 Medium | Send a message | 25 |
+| 😳 Hard | Suggest coffee | 50 |
+| 💀 Nightmare | Go on a date | 75 |
+
+- **Streaks:** finish a challenge every day to keep the streak alive.
+- **Freezes:** take a day off without losing the streak. A new freeze arrives every two weeks, up to four.
+- **"I'm anxious" button:** swaps the challenge for one that's a level easier.
+- **Achievements:** celebrate brave moments, from sending the first message to a 28-day streak.
+- **Rewards:** earn coins to spend on small treats, and unlock real-life rewards from me, like coffee or a wine night.
+- **Push notifications:** a friendly nudge in the evening and a more urgent one later, only if that day's challenge is still open.
+
+## Tech stack
+
+- **Frontend:** React, TypeScript and Vite, installable as a PWA
+- **Database:** Supabase (PostgreSQL)
+- **Notifications:** Web Push, sent by a Vercel serverless function on a cron schedule
+- **Hosting:** Vercel
+- **Built with:** Claude Code
+
+Progress is saved in the browser and copied to Supabase, so the scheduled function can check whether a reminder is needed.
+
+## Run it locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-הדף עולה ב-http://localhost:5178
+Then open http://localhost:5178. The app works without any setup, and progress stays in your browser.
 
-## מבנה
+To enable push notifications, run `supabase/schema.sql` in a Supabase project, deploy to Vercel, and set these environment variables:
 
-- `src/lib/game.ts` — כל חוקי המשחק: ארבע הרמות, עלויות ה-Courage, ה-XP, שמות
-  הרמות וה-Achievements. **המספרים כאן סופיים** — אל תשני אותם בלי סיבה.
-- `src/lib/voice.ts` — כל הטקסטים שמשתנים לפי מצב (באנרים, מה שהכלבה אומרת).
-  אנגלית לפאנצ'ליינים, עברית להסברים.
-- `src/lib/path.ts` — הופך את ההיסטוריה לצמתים במסלול.
-- `src/data/mock.ts` — הנתונים המזויפים. זו הנקודה היחידה שצריך להחליף כדי לחבר
-  backend אמיתי.
-- `src/components/` — הכלבה (4 מצבי רוח), המסלול, ה-Courage.
-- `src/styles/tokens.css` — כל הצבעים והגדלים.
+| Variable | Used for |
+|---|---|
+| `VITE_SUPABASE_URL` | Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase public key |
+| `VITE_VAPID_PUBLIC_KEY` | Web Push public key |
+| `VAPID_PRIVATE_KEY` | Web Push private key |
+| `CRON_SECRET` | Protects the notification endpoint |
 
-## מכניקה
+## Project structure
 
-| רמה | XP | Courage |
-|---|---|---|
-| 🟢 Easy — לפתוח אפליקציה ולעשות לייק | +5 | 1 |
-| 🟡 Medium — לשלוח הודעה | +15 | 1 |
-| 🔴 Hard — להציע דייט | +30 | 2 |
-| 💀 Nightmare — לצאת לדייט | +50 | 3 |
-
-- **Courage** — מקסימום 3, מתחדש ב-1 בכל מעבר שבוע. לא מתאפס.
-- **Freeze** — מגן על הרצף בלי לבצע אתגר. מתחדש כל שבועיים, מקסימום 4.
-- **Coward mode** — אף פעם לא "נכשלת": בוחר אוטומטית Medium.
-- **רמות** — לפי מספר אתגרים שהושלמו, לא לפי XP גולמי.
-
-## מה עדיין לא בנוי
-
-מסך המשימה עם השלבים, מסך Out of Courage, ההישגים, לוח השנה של הרצף, הפרסים,
-ומצב מאיה. וכן: backend אמיתי, התחברות, והתראות push.
+| Path | What's there |
+|---|---|
+| `src/screens/` | The four main screens: journey, wins, rewards and progress |
+| `src/components/` | Mascot, journey path, streak celebration and other UI |
+| `src/lib/` | Game rules, notification logic and the app's voice |
+| `src/state/` | Player state and saving |
+| `api/` | Serverless function that sends the notifications |
+| `supabase/` | Database schema |
