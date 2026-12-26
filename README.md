@@ -2,7 +2,7 @@
 
 A playful, Duolingo-inspired web app that turns dating into small daily challenges.
 
-**[Try it live](https://stop-making-excuses.vercel.app)**
+**[Try it live](https://stop-making-excuses.vercel.app/?demo)**
 
 ## Why I built it
 
