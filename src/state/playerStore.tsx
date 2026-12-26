@@ -11,9 +11,12 @@ import type { Difficulty, PlayerState, Reaction } from '../types'
 import { FREEZE_MAX, TIERS } from '../lib/game'
 import { currentDayIndex } from '../lib/calendar'
 import { mockInitialPlayer } from '../data/mock'
+import { isDemo } from '../lib/demo'
 import { supabase } from '../lib/supabaseClient'
 
-const STORAGE_KEY = 'stami:player'
+// Separate key, so trying the demo never mixes with real progress saved in
+// the same browser.
+const STORAGE_KEY = isDemo ? 'stami:demo-player' : 'stami:player'
 
 /*
   Every mutation the app can make to a PlayerState, in one place. This is
